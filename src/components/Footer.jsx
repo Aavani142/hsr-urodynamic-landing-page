@@ -118,6 +118,21 @@ export default function Footer() {
       <p className="container-page pr-24 pb-8 text-xs leading-relaxed text-navy-400">
         Information on this page is for general education and does not replace a consultation with a urologist.
       </p>
+      <p className="container-page border-t border-white/10 py-5 text-center text-sm">
+        Made with{' '}
+        <span role="img" aria-label="love">
+          ❤️
+        </span>{' '}
+        by{' '}
+        <a
+          href="https://www.skillmate.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-white underline underline-offset-2"
+        >
+          Skillmate
+        </a>
+      </p>
     </footer>
   )
 }
