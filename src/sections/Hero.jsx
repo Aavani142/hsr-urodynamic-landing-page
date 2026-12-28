@@ -108,18 +108,15 @@ export default function Hero() {
 
         <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:ml-auto lg:max-w-[30rem]">
           <div data-hero-media className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy-800 lg:aspect-auto lg:h-[calc(100svh-72px-6rem)] lg:max-h-[38rem]">
-            <picture>
-              <source srcSet="/images/doctor-consultation.webp" type="image/webp" />
-              <img
-                data-hero-img
-                src="/images/doctor-consultation.jpg"
-                alt="Urologist in HSR Layout reviewing bladder function test results during a patient consultation"
-                width="1400"
-                height="933"
-                fetchPriority="high"
-                className="absolute inset-x-0 -top-[4%] h-[108%] w-full object-cover object-[72%_center]"
-              />
-            </picture>
+            <img
+              data-hero-img
+              src="/images/dr-caranj-hsr-urology-clinic.webp"
+              alt="Dr Caranj S. Venugopal at the reception of HSR Urology Clinic in HSR Layout, Bengaluru"
+              width="574"
+              height="1020"
+              fetchPriority="high"
+              className="absolute inset-x-0 -top-[8%] h-[108%] w-full object-cover object-[center_60%]"
+            />
           </div>
 
           <a
