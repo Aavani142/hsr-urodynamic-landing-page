@@ -15,7 +15,11 @@ export default function ContactModalProvider({ children }) {
   const closeModal = useCallback(() => setIsOpen(false), [])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsOpen(true), AUTO_OPEN_DELAY_MS)
+    const timer = window.setTimeout(() => {
+      // Don't interrupt someone already filling in a form on the page
+      if (document.activeElement?.matches('input, textarea')) return
+      setIsOpen(true)
+    }, AUTO_OPEN_DELAY_MS)
     return () => window.clearTimeout(timer)
   }, [])
 

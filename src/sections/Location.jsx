@@ -54,7 +54,7 @@ export default function Location() {
 
         <div data-clip className="relative min-h-[22rem] overflow-hidden rounded-3xl bg-sand-100 lg:col-span-7 lg:h-[calc(100svh-72px-6rem)] lg:max-h-[36rem]">
           <iframe
-            title="Map showing HSR Urology Clinic, Sector 6, HSR Layout, Bengaluru"
+            title="Map showing HSR Urology Clinic, Sector 6, HSR Layout, Bangalore"
             src={CLINIC.mapsEmbed}
             className="absolute inset-0 h-full w-full grayscale-[25%]"
             loading="lazy"

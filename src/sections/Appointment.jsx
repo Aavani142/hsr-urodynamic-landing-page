@@ -35,7 +35,7 @@ export default function Appointment() {
               <p>Contact the clinic to enquire about test availability, pricing and preparation requirements.</p>
             </div>
             <p className="mt-5 text-navy-900">
-              <strong className="font-semibold">HSR Urology Clinic, HSR Layout, Bengaluru</strong>
+              <strong className="font-semibold">HSR Urology Clinic, HSR Layout, Bangalore</strong>
               <span className="mt-1 block">
                 Call:{' '}
                 <a href={CLINIC.phoneHref} className="link-underline font-semibold">

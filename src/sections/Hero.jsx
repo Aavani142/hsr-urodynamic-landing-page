@@ -68,7 +68,7 @@ export default function Hero() {
           </p>
 
           <h1 id="hero-heading" data-hero-title className="t-display mt-6 text-white">
-            Expert Urodynamic Testing in Bengaluru for{' '}
+            Expert Urodynamic Testing in Bangalore for{' '}
             <span className="text-[#f0a49c]">Complete Bladder Function Assessment</span>
           </h1>
 
@@ -111,7 +111,7 @@ export default function Hero() {
             <img
               data-hero-img
               src="/images/dr-caranj-hsr-urology-clinic.webp"
-              alt="Dr Caranj S. Venugopal at the reception of HSR Urology Clinic in HSR Layout, Bengaluru"
+              alt="Dr Caranj S. Venugopal at the reception of HSR Urology Clinic in HSR Layout, Bangalore"
               width="574"
               height="1020"
               fetchPriority="high"

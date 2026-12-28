@@ -26,7 +26,7 @@ export default function Footer() {
             />
           </a>
           <p className="mt-6 max-w-xs leading-relaxed">
-            Urodynamic study, uroflowmetry and bladder function testing in HSR Layout, Bengaluru.
+            Urodynamic study, uroflowmetry and bladder function testing in HSR Layout, Bangalore.
           </p>
         </div>
 

@@ -8,6 +8,7 @@ import ContactModalProvider from './context/ContactModalProvider'
 import useScrollAnimations from './lib/useScrollAnimations'
 import AboutUrodynamics from './sections/AboutUrodynamics'
 import Appointment from './sections/Appointment'
+import BookingForm from './sections/BookingForm'
 import Clinic from './sections/Clinic'
 import Conditions from './sections/Conditions'
 import Doctor from './sections/Doctor'
@@ -30,6 +31,7 @@ export default function App() {
         <Navbar />
         <main id="main" ref={pageRef} className="overflow-x-clip">
           <Hero />
+          <BookingForm />
           <AboutUrodynamics />
           <Symptoms />
           <TestTypes />

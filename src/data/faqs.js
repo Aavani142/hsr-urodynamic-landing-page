@@ -11,7 +11,7 @@ export const FAQS = [
   {
     q: 'Where can I find a uroflowmetry test near me in Bangalore?',
     a: [
-      'If you are looking for a uroflowmetry test near me, HSR Urology Clinic in HSR Layout, Bengaluru, offers uroflowmetry and urodynamic study services.',
+      'If you are looking for a uroflowmetry test near me, HSR Urology Clinic in HSR Layout, Bangalore, offers uroflowmetry and urodynamic study services.',
       'You can contact the clinic at +91 90542 55425 to confirm availability, appointment details and preparation instructions.',
     ],
   },
@@ -26,7 +26,7 @@ export const FAQS = [
     q: 'How do I find a urodynamic study test near me?',
     a: [
       'When searching for a urodynamic study test near me, look for a facility that offers the appropriate bladder function investigations and provides access to urology expertise.',
-      'HSR Urology Clinic is located in HSR Layout, Bengaluru. Contact the clinic to discuss your requirements and confirm appointment availability.',
+      'HSR Urology Clinic is located in HSR Layout, Bangalore. Contact the clinic to discuss your requirements and confirm appointment availability.',
     ],
   },
   {
