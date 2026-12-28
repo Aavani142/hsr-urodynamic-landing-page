@@ -1,3 +1,9 @@
+import { Phone } from 'lucide-react'
+import Button from '../components/Button'
+import CtaBanner from '../components/CtaBanner'
+import { useContactModal } from '../context/contactModal'
+import { CLINIC } from '../data/clinic'
+
 const STEPS = [
   {
     title: 'Initial consultation',
@@ -22,6 +28,8 @@ const STEPS = [
 ]
 
 export default function Procedure() {
+  const { openModal } = useContactModal()
+
   return (
     <section id="procedure" className="section-y bg-paper" aria-labelledby="procedure-heading">
       <div className="container-page">
@@ -52,6 +60,18 @@ export default function Procedure() {
             </li>
           ))}
         </ol>
+
+        <CtaBanner
+          title="Have questions about the urodynamic testing procedure?"
+          text="Contact our clinic for appointment and preparation details."
+        >
+          <Button onClick={openModal} variant="light" size="sm">
+            Book an Appointment
+          </Button>
+          <Button href={CLINIC.phoneHref} variant="outlineLight" size="sm" icon={Phone}>
+            Call Now
+          </Button>
+        </CtaBanner>
       </div>
     </section>
   )

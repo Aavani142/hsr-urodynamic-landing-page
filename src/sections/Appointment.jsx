@@ -1,49 +1,66 @@
-import { Phone } from 'lucide-react'
+import { useRef } from 'react'
+import { MapPin, Phone } from 'lucide-react'
+import Button from '../components/Button'
 import ContactForm from '../components/ContactForm'
-import { CLINIC } from '../data/clinic'
-
-const POINTS = [
-  'Your request reaches our team on WhatsApp.',
-  'We call back to fix a time that suits you.',
-  'Your details stay private.',
-]
+import { WhatsAppIcon } from '../components/SocialIcon'
+import { CLINIC, whatsappLink } from '../data/clinic'
 
 export default function Appointment() {
+  const formRef = useRef(null)
+
+  // The form sits in this section, so take people to it rather than opening the popup on top of it.
+  const goToForm = () => {
+    formRef.current?.scrollIntoView({ block: 'center' })
+    formRef.current?.querySelector('input')?.focus({ preventScroll: true })
+  }
+
   return (
     <section id="contact" className="section-y bg-paper" aria-labelledby="appointment-heading">
       <div className="container-page">
-        <div data-reveal className="grid gap-10 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-line sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
-          <div className="lg:col-span-5">
+        <div data-reveal className="grid grid-cols-1 gap-10 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-line sm:p-10 lg:grid-cols-2 lg:gap-12">
+          <div>
             <p className="t-eyebrow">Book an appointment</p>
             <h2 id="appointment-heading" className="t-h2 mt-3">
-              Book your Urodynamic Study in HSR Layout
+              Book Your Urodynamic Test in Bangalore
             </h2>
-            <p className="mt-4 leading-relaxed text-muted">
-              Share a few details and we will help you schedule a consultation or test.
+            <div className="mt-4 space-y-3 leading-relaxed text-muted">
+              <p>
+                Persistent urinary problems should not be ignored, especially when they begin affecting your sleep, work
+                or daily activities.
+              </p>
+              <p>
+                If you have been advised to undergo a uroflowmetry test or a complete urodynamic study, HSR Urology
+                Clinic can help you understand the available investigations and appointment process.
+              </p>
+              <p>Contact the clinic to enquire about test availability, pricing and preparation requirements.</p>
+            </div>
+            <p className="mt-5 text-navy-900">
+              <strong className="font-semibold">HSR Urology Clinic, HSR Layout, Bengaluru</strong>
+              <span className="mt-1 block">
+                Call:{' '}
+                <a href={CLINIC.phoneHref} className="link-underline font-semibold">
+                  {CLINIC.phoneDisplay}
+                </a>
+              </span>
             </p>
-            <ul className="mt-6 space-y-2.5 text-[0.95rem]">
-              {POINTS.map((p) => (
-                <li key={p} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" aria-hidden="true" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={CLINIC.phoneHref}
-              className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-navy-900 transition-colors hover:bg-sand-100"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-sm leading-tight">
-                <span className="block text-xs text-muted">Prefer to call?</span>
-                <span className="font-display font-semibold">{CLINIC.phoneDisplay}</span>
-              </span>
-            </a>
+            <p className="mt-4 leading-relaxed">Take the next step towards understanding your bladder health.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button onClick={goToForm} size="sm">
+                Book an Appointment
+              </Button>
+              <Button href={CLINIC.phoneHref} variant="dark" size="sm" icon={Phone}>
+                Call Now
+              </Button>
+              <Button href={CLINIC.mapsLink} target="_blank" rel="noopener noreferrer" variant="outline" size="sm" icon={MapPin}>
+                Get Directions
+              </Button>
+              <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" variant="whatsapp" size="sm" icon={WhatsAppIcon}>
+                WhatsApp Us
+              </Button>
+            </div>
           </div>
 
-          <div id="appointment-form" className="lg:col-span-7">
+          <div id="appointment-form" ref={formRef}>
             <ContactForm source="contact-section" />
           </div>
         </div>

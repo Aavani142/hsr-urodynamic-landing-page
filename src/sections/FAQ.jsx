@@ -1,6 +1,21 @@
-import { useId, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { motion } from 'framer-motion'
+import { CLINIC } from '../data/clinic'
 import { FAQS } from '../data/faqs'
+
+/** Turns the clinic's phone number into a call link wherever it appears in an answer. */
+function withPhoneLink(text) {
+  return text.split(CLINIC.phoneDisplay).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && (
+        <a href={CLINIC.phoneHref} className="link-underline font-semibold whitespace-nowrap text-navy-900">
+          {CLINIC.phoneDisplay}
+        </a>
+      )}
+      {part}
+    </Fragment>
+  ))
+}
 
 function FaqItem({ item, isOpen, onToggle }) {
   const id = useId()
@@ -40,7 +55,11 @@ function FaqItem({ item, isOpen, onToggle }) {
       </h3>
       <div id={`${id}-p`} role="region" aria-labelledby={`${id}-b`} className="faq-panel" data-open={isOpen} inert={!isOpen}>
         <div className="overflow-hidden">
-          <p className="max-w-2xl pr-12 pb-5 leading-relaxed text-ink">{item.a}</p>
+          <div className="max-w-2xl space-y-3 pr-12 pb-5 leading-relaxed text-ink">
+            {item.a.map((para) => (
+              <p key={para}>{withPhoneLink(para)}</p>
+            ))}
+          </div>
         </div>
       </div>
     </li>
@@ -56,7 +75,7 @@ export default function FAQ() {
         <div className="lg:col-span-4">
           <p data-reveal className="t-eyebrow">FAQs</p>
           <h2 id="faq-heading" data-lines className="t-h2 mt-3">
-            Frequently asked questions
+            Frequently Asked Questions About Urodynamic Tests
           </h2>
           <p data-reveal className="mt-6 max-w-xs leading-relaxed text-muted">
             Common questions about the urodynamic study and uroflowmetry test.

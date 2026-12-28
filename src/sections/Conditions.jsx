@@ -1,13 +1,21 @@
+import { Phone } from 'lucide-react'
+import Button from '../components/Button'
+import CtaBanner from '../components/CtaBanner'
+import { useContactModal } from '../context/contactModal'
+import { CLINIC } from '../data/clinic'
+
 const CONDITIONS = [
-  { title: 'Overactive bladder', text: 'Whether the bladder contracts on its own while filling, causing urgency.' },
-  { title: 'Urinary incontinence', text: 'Whether leaking comes from effort, from urgency, or both.' },
-  { title: 'Bladder dysfunction', text: 'Whether the problem is in storing urine or in emptying it.' },
-  { title: 'Urinary retention', text: 'Whether a blockage or a weak bladder muscle stops it emptying.' },
-  { title: 'Neurogenic bladder', text: 'How the bladder behaves when nerves are affected, such as with diabetes.' },
-  { title: 'Prostate-related symptoms', text: 'Whether a slow stream comes from the prostate or the bladder.' },
+  { title: 'Overactive Bladder', text: 'Frequent urination and sudden urges can occur when the bladder contracts unexpectedly.' },
+  { title: 'Urinary Incontinence', text: 'Unexpected urine leakage may happen during physical activity or when you feel a sudden urge to urinate.' },
+  { title: 'Bladder Dysfunction', text: 'Problems with bladder muscles can make it difficult to store or release urine properly.' },
+  { title: 'Urinary Retention', text: 'A feeling of incomplete emptying or difficulty passing urine may indicate urinary retention.' },
+  { title: 'Neurogenic Bladder', text: 'Nerve damage or conditions such as diabetes can affect the way your bladder stores and releases urine.' },
+  { title: 'Prostate-Related Symptoms', text: 'An enlarged prostate can narrow the urinary passage, leading to a weak stream or difficulty urinating.' },
 ]
 
 export default function Conditions() {
+  const { openModal } = useContactModal()
+
   return (
     <section id="conditions" className="section-y bg-paper" aria-labelledby="conditions-heading">
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -17,8 +25,8 @@ export default function Conditions() {
             Understanding your urinary symptoms
           </h2>
           <p data-reveal className="mt-4 leading-relaxed text-muted">
-            The same symptom can have different causes. Testing helps your urologist tell them apart, alongside your
-            history and examination.
+            Different urinary symptoms may point to different bladder problems. Urodynamic testing helps your urologist find
+            out how your bladder is working and what may be causing your symptoms.
           </p>
         </div>
 
@@ -33,6 +41,16 @@ export default function Conditions() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="container-page">
+        <CtaBanner className="mt-10" title="Concerned about your bladder function?" text="Get guidance from our urologist.">
+          <Button onClick={openModal} variant="light" size="sm">
+            Consult Our Urologist
+          </Button>
+          <Button href={CLINIC.phoneHref} variant="outlineLight" size="sm" icon={Phone}>
+            Call Now
+          </Button>
+        </CtaBanner>
       </div>
     </section>
   )

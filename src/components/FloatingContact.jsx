@@ -25,10 +25,10 @@ function FloatingButton({ href, label, className, children, delay, external }) {
   )
 }
 
-/** Fixed WhatsApp + call shortcuts, bottom-right on every screen size. */
+/** Fixed WhatsApp + call shortcuts, bottom-right on every screen size. Sits below the mobile menu (z-40) so it never covers it. */
 export default function FloatingContact() {
   return (
-    <div className="fixed right-4 bottom-4 z-[60] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       <FloatingButton href={CLINIC.phoneHref} label={`Call ${CLINIC.phoneDisplay}`} className="bg-navy-800" delay={0.9}>
         <Phone className="h-5.5 w-5.5" aria-hidden="true" />
       </FloatingButton>

@@ -30,9 +30,8 @@ export default function App() {
         <Navbar />
         <main id="main" ref={pageRef} className="overflow-x-clip">
           <Hero />
-          <Appointment />
-          <Symptoms />
           <AboutUrodynamics />
+          <Symptoms />
           <TestTypes />
           <Conditions />
           <WhyChooseUs />
@@ -40,6 +39,7 @@ export default function App() {
           <Clinic />
           <Procedure />
           <FAQ />
+          <Appointment />
           <Location />
         </main>
         <Footer />

@@ -90,7 +90,7 @@ export default function ContactModal() {
               Book an Appointment
             </h2>
             <p id="modal-desc" className="mt-1 mb-5 text-sm text-muted">
-              Urodynamic Study · HSR Layout · {CLINIC.phoneDisplay}
+              Urodynamic Study · HSR Layout · <span className="whitespace-nowrap">{CLINIC.phoneDisplay}</span>
             </p>
 
             <ContactForm source="popup" compact />

@@ -206,7 +206,7 @@ export default function ContactForm({ source = 'page', compact = false }) {
             </Field>
           </div>
 
-          <Button type="submit" variant="primary" size="lg" icon={WhatsAppIcon} className="mt-6 w-full">
+          <Button type="submit" variant="primary" size="lg" icon={WhatsAppIcon} className="mt-6 w-full max-[359px]:px-3 max-[359px]:text-sm">
             Send enquiry on WhatsApp
           </Button>
           <p className="mt-3 text-center text-xs leading-relaxed text-muted">

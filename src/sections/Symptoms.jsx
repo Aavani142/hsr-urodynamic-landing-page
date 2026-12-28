@@ -1,18 +1,19 @@
 import { ArrowUpRight } from 'lucide-react'
 import Button from '../components/Button'
+import CtaBanner from '../components/CtaBanner'
 import { WhatsAppIcon } from '../components/SocialIcon'
 import { useContactModal } from '../context/contactModal'
 import { whatsappLink } from '../data/clinic'
 
 const SYMPTOMS = [
-  { title: 'Frequent urination', text: 'Going much more often, day or night' },
-  { title: 'Sudden urge to urinate', text: 'A strong need to go that is hard to hold' },
-  { title: 'Weak urine stream', text: 'Slow, thin or stop-start flow' },
-  { title: 'Difficulty starting', text: 'Waiting or straining before urine flows' },
-  { title: 'Urinary leakage', text: 'Leaking when coughing, lifting or rushing' },
-  { title: 'Incomplete emptying', text: 'Feeling the bladder is still not empty' },
-  { title: 'Urinary retention', text: 'Unable to pass urine fully, or at all' },
-  { title: 'Loss of bladder control', text: 'The bladder no longer behaves as it used to' },
+  { title: 'Frequent Urination', text: 'Needing to pass urine more often than usual, even at night.' },
+  { title: 'Sudden Urge to Urinate', text: 'Feeling a strong, sudden need to urinate that is difficult to control.' },
+  { title: 'Weak Urine Stream', text: 'Passing urine with a slow, weak or interrupted flow.' },
+  { title: 'Difficulty Starting Urination', text: 'Taking longer or straining to start passing urine.' },
+  { title: 'Urinary Leakage', text: 'Unexpected urine leakage when coughing, sneezing or exercising.' },
+  { title: 'Incomplete Bladder Emptying', text: 'Feeling that some urine remains in your bladder after urinating.' },
+  { title: 'Urinary Retention', text: 'Difficulty emptying your bladder or being unable to pass urine.' },
+  { title: 'Loss of Bladder Control', text: 'Finding it difficult to control when and how often you urinate.' },
 ]
 
 export default function Symptoms() {
@@ -24,51 +25,48 @@ export default function Symptoms() {
         <div className="mx-auto max-w-2xl text-center">
           <p data-reveal className="t-eyebrow">What brings you here today?</p>
           <h2 id="symptoms-heading" data-lines className="t-h2 mt-3">
-            When should you consider a Urodynamic Test?
+            When Should You Consider a Urodynamic Test?
           </h2>
           <p data-reveal className="mt-4 leading-relaxed text-muted">
-            If any of these has been going on for a while, a bladder function test can show what is causing it.
+            Experiencing any of these urinary symptoms? A urodynamic test can help identify how well your bladder is
+            working and what may be causing the problem.
           </p>
         </div>
 
         <ul data-stagger className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SYMPTOMS.map(({ title, text }) => (
             <li data-item key={title}>
-              <button
-                type="button"
-                onClick={openModal}
-                className="group flex h-full w-full flex-col rounded-2xl bg-paper p-5 text-left ring-1 ring-line transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-soft"
-              >
-                <span className="flex items-start justify-between gap-3">
-                  <span className="t-h3">{title}</span>
+              {/* The button's ::after covers the card, so the whole card is clickable while h3 and p stay real elements */}
+              <div className="group relative flex h-full flex-col rounded-2xl bg-paper p-5 ring-1 ring-line transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-soft">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="t-h3">
+                    <button
+                      type="button"
+                      onClick={openModal}
+                      className="text-left after:absolute after:inset-0 after:rounded-2xl"
+                    >
+                      {title}
+                    </button>
+                  </h3>
                   <ArrowUpRight
                     className="h-4.5 w-4.5 shrink-0 text-muted transition-colors group-hover:text-clay"
                     aria-hidden="true"
                   />
-                </span>
-                <span className="mt-1.5 text-sm text-muted">{text}</span>
-              </button>
+                </div>
+                <p className="mt-1.5 text-sm text-muted">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
 
-        <div
-          data-reveal
-          className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl bg-navy-900 p-6 text-navy-100 sm:flex-row sm:items-center sm:p-8"
-        >
-          <div>
-            <p className="t-h3 text-white">Not sure where to start?</p>
-            <p className="mt-1 text-sm">Tell us your symptoms and we will guide you to the right test.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={openModal} variant="light" size="sm">
-              Book a consultation
-            </Button>
-            <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" variant="outlineLight" size="sm" icon={WhatsAppIcon}>
-              WhatsApp
-            </Button>
-          </div>
-        </div>
+        <CtaBanner title="Not sure where to start?" text="Tell us your symptoms and we will guide you to the right test.">
+          <Button onClick={openModal} variant="light" size="sm">
+            Book a consultation
+          </Button>
+          <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" variant="outlineLight" size="sm" icon={WhatsAppIcon}>
+            WhatsApp
+          </Button>
+        </CtaBanner>
       </div>
     </section>
   )

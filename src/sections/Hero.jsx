@@ -68,22 +68,33 @@ export default function Hero() {
           </p>
 
           <h1 id="hero-heading" data-hero-title className="t-display mt-6 text-white">
-            Urodynamic Study in <span className="text-[#f0a49c]">HSR Layout, Bengaluru</span>
+            Expert Urodynamic Testing in Bengaluru for{' '}
+            <span className="text-[#f0a49c]">Complete Bladder Function Assessment</span>
           </h1>
 
           <p data-hero-fade className="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-navy-100">
-            Understand your bladder health with uroflowmetry and urodynamic testing at HSR Urology Clinic, Sector 6. Results
-            are explained to you by the urologist.
+            Understand your bladder health with a <strong className="font-semibold text-white">urodynamic test</strong> and
+            uroflowmetry at HSR Urology Clinic, Bangalore. Get expert insights into your results from our urologist.
           </p>
 
           <div data-hero-fade className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button onClick={openModal} variant="light" size="lg" arrow>
-              Book an appointment
+              Book an Appointment
             </Button>
             <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" variant="outlineLight" size="lg" icon={WhatsAppIcon}>
               Chat on WhatsApp
             </Button>
           </div>
+
+          {/* Phones only: larger screens show the number on the photo card */}
+          <a
+            data-hero-fade
+            href={CLINIC.phoneHref}
+            className="mt-5 flex w-fit items-center gap-2 font-display font-semibold text-white sm:hidden"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            {CLINIC.phoneDisplay}
+          </a>
 
           <ul data-hero-fade className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {FACTS.map(({ value, label }) => (
